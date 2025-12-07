@@ -5,23 +5,10 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Windows;
-using System.Windows.Controls;
+using New_맥도날드.Models;   
 
 namespace 맥도날드
 {
-    public class MenuItem
-    {
-        public string id { get; set; }
-        public string category { get; set; }      // burgers.json엔 없어서 null이어도 괜찮음
-        public string rawText { get; set; }       // 없는 파일에서는 null
-        public string name_ko { get; set; }
-        public string name_en { get; set; }
-        public string? kcal { get; set; }         // 문자열 + null 허용
-        public int price { get; set; }
-        public string url { get; set; }
-        public string imageUrl { get; set; }
-    }
-
     public partial class MainWindow : Window
     {
         public ObservableCollection<MenuItem> Burgers { get; set; }
@@ -41,7 +28,7 @@ namespace 맥도날드
 
             DataContext = this;
 
-            
+           
             SplashGrid.Visibility = Visibility.Visible;
             MainGrid.Visibility = Visibility.Collapsed;
 
@@ -53,12 +40,10 @@ namespace 맥도날드
         {
             try
             {
-                // 실행 파일 폴더 기준
                 string basePath = AppDomain.CurrentDomain.BaseDirectory;
-
-                string burgersPath = System.IO.Path.Combine(basePath, "mc-burgers.json");
-                string cafePath = System.IO.Path.Combine(basePath, "cafe.json");
-                string snacksPath = System.IO.Path.Combine(basePath, "snacks.json");
+                string burgersPath = Path.Combine(basePath, "mc-burgers.json");
+                string cafePath = Path.Combine(basePath, "cafe.json");
+                string snacksPath = Path.Combine(basePath, "snacks.json");
 
                 if (File.Exists(burgersPath))
                 {
@@ -93,10 +78,9 @@ namespace 맥도날드
             }
         }
 
-        // ✅ 시작 화면의 [주문하기] 버튼 클릭
+        // 시작 화면의 [주문하기] 버튼 클릭
         private void StartOrderButton_Click(object sender, RoutedEventArgs e)
         {
-            // 시작 화면 숨기고 메인 UI 보여주기
             SplashGrid.Visibility = Visibility.Collapsed;
             MainGrid.Visibility = Visibility.Visible;
         }
@@ -104,7 +88,9 @@ namespace 맥도날드
         // [담기] 버튼 클릭
         private void AddToCart_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn && btn.DataContext is MenuItem item)
+            
+            if (sender is System.Windows.Controls.Button btn &&
+                btn.DataContext is MenuItem item)
             {
                 Cart.Add(item);
                 UpdateTotalPrice();
